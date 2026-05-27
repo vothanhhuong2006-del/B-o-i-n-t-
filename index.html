@@ -1,0 +1,191 @@
+export default function BaoDienTu() {
+  const news = [
+    {
+      title: 'Sinh viên báo chí với xu hướng truyền thông số',
+      category: 'Truyền thông',
+      image: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1200&auto=format&fit=crop',
+      desc: 'Những thay đổi trong ngành báo chí điện tử và cách sinh viên thích nghi với môi trường truyền thông hiện đại.'
+    },
+    {
+      title: 'Làng nghề truyền thông đang thay đổi ra sao?',
+      category: 'Báo điện tử',
+      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',
+      desc: 'Khám phá sự phát triển của các nền tảng số và tác động đến nghề báo hiện nay.'
+    },
+    {
+      title: 'Kỹ năng quay dựng dành cho sinh viên mới',
+      category: 'Kỹ năng',
+      image: 'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?q=80&w=1200&auto=format&fit=crop',
+      desc: 'Các kỹ năng cơ bản giúp sinh viên làm chủ video ngắn và nội dung đa phương tiện.'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-100 text-gray-900">
+      {/* Header */}
+      <header className="bg-red-700 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold tracking-wide">MEDIA NEWS</h1>
+            <p className="text-sm opacity-80">Trang báo điện tử dành cho sinh viên truyền thông</p>
+          </div>
+
+          <nav className="hidden md:flex gap-6 text-sm font-medium">
+            <a href="#" className="hover:text-yellow-300 transition">Trang chủ</a>
+            <a href="#" className="hover:text-yellow-300 transition">Tin mới</a>
+            <a href="#" className="hover:text-yellow-300 transition">Sinh viên</a>
+            <a href="#" className="hover:text-yellow-300 transition">Kỹ năng</a>
+            <a href="#" className="hover:text-yellow-300 transition">Liên hệ</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative h-[500px] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1600&auto=format&fit=crop"
+          alt="hero"
+          className="w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-0 bg-black/55 flex items-center">
+          <div className="max-w-5xl mx-auto px-6 text-white">
+            <span className="bg-red-600 px-4 py-1 rounded-full text-sm font-medium">
+              Tin nổi bật
+            </span>
+
+            <h2 className="text-5xl font-bold mt-5 leading-tight max-w-3xl">
+              Báo chí điện tử và hành trình sáng tạo nội dung của thế hệ trẻ
+            </h2>
+
+            <p className="mt-5 text-lg text-gray-200 max-w-2xl">
+              Nơi cập nhật xu hướng truyền thông, kỹ năng quay dựng, thiết kế và các hoạt động dành cho sinh viên ngành báo chí.
+            </p>
+
+            <button className="mt-6 bg-red-600 hover:bg-red-700 transition px-6 py-3 rounded-2xl font-semibold shadow-lg">
+              Đọc ngay
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-3 gap-8">
+        {/* News */}
+        <div className="lg:col-span-2 space-y-8">
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-bold">Tin mới nhất</h3>
+
+            <input
+              type="text"
+              placeholder="Tìm kiếm bài viết..."
+              className="px-4 py-2 rounded-xl border outline-none focus:ring-2 focus:ring-red-500"
+            />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {news.map((item, index) => (
+              <article
+                key={index}
+                className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition duration-300"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-56 w-full object-cover"
+                />
+
+                <div className="p-5">
+                  <span className="text-sm text-red-600 font-semibold">
+                    {item.category}
+                  </span>
+
+                  <h4 className="text-xl font-bold mt-2 leading-snug">
+                    {item.title}
+                  </h4>
+
+                  <p className="text-gray-600 mt-3 text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
+
+                  <button className="mt-5 text-red-600 font-semibold hover:underline">
+                    Xem thêm →
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Sidebar */}
+        <aside className="space-y-6">
+          <div className="bg-white rounded-3xl p-6 shadow-md">
+            <h3 className="text-xl font-bold mb-4">Xu hướng nổi bật</h3>
+
+            <ul className="space-y-4 text-sm">
+              <li className="border-b pb-3 hover:text-red-600 cursor-pointer transition">
+                TikTok đang thay đổi cách làm báo như thế nào?
+              </li>
+
+              <li className="border-b pb-3 hover:text-red-600 cursor-pointer transition">
+                5 kỹ năng sinh viên truyền thông cần có năm 2026
+              </li>
+
+              <li className="border-b pb-3 hover:text-red-600 cursor-pointer transition">
+                Podcast và cơ hội phát triển nội dung cá nhân
+              </li>
+
+              <li className="hover:text-red-600 cursor-pointer transition">
+                AI hỗ trợ sáng tạo nội dung đa phương tiện
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-red-700 text-white rounded-3xl p-6 shadow-lg">
+            <h3 className="text-2xl font-bold">Dành cho sinh viên</h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-gray-100">
+              Chia sẻ tài liệu học tập, kỹ năng viết báo, quay dựng video và cơ hội thực tập trong ngành truyền thông.
+            </p>
+
+            <button className="mt-5 bg-white text-red-700 px-5 py-3 rounded-2xl font-semibold hover:bg-gray-100 transition">
+              Khám phá
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-black text-gray-300 mt-10">
+        <div className="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
+          <div>
+            <h4 className="text-white text-xl font-bold">MEDIA NEWS</h4>
+            <p className="mt-3 text-sm leading-relaxed">
+              Website báo điện tử dành cho sinh viên yêu thích truyền thông, báo chí và sáng tạo nội dung số.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-white text-lg font-semibold mb-3">Chuyên mục</h4>
+            <ul className="space-y-2 text-sm">
+              <li>Tin tức</li>
+              <li>Báo chí điện tử</li>
+              <li>Kỹ năng truyền thông</li>
+              <li>Sinh viên</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white text-lg font-semibold mb-3">Liên hệ</h4>
+            <p className="text-sm">Email: medianews@gmail.com</p>
+            <p className="text-sm mt-2">Hotline: 0123 456 789</p>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 text-center py-4 text-sm text-gray-500">
+          © 2026 MEDIA NEWS - Electronic Newspaper Website
+        </div>
+      </footer>
+    </div>
+  );
+}
